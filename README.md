@@ -13,11 +13,13 @@ Team 1721122998 — confirm the names and university IDs, and replace the unveri
 
 Sarah Al-Garmani | 1721122998 | sarahAl099 | Build lab2 and verification
 
-Sana Eid | 1721122862 | Not provided | Build lab1
+Sana Eid | 1721122862 |Sana Eid | Build lab1
 
-Karam Al-Hadi | 1721144892 | Not provided | README
+Karam Al-Hadi | 1721144892 |Karam Al-Hadi| README
 
-Murshed Mansour | 1721123250 | Not provided | UML
+Murshed Mansour | 1721123250 |Murshed Mansou| UML
+
+Ramy Tanta | 1714039813| @Ramy Tanta| LCOM1 
 
 ---------------------------------------------------
 3. Project Structure
