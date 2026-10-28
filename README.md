@@ -6,14 +6,14 @@ This project refactors an invoice application for Software Engineering 3.
 The original implementation is located in package s1.lab1, while the refactored implementation is located in package s1.lab2.
 
 The main goal is to separate responsibilities, improve class cohesion, reduce unnecessary coupling, and preserve the original program's behavior and output.
-2. Team Members
-Team 1721122998 — confirm the names and university IDs, and replace the unverified GitHub display names with each member's actual username before submission.
+
 -----------------------------------------------
 | Full name | University ID | GitHub username | Role |
 
-Sarah Al-Garmani | 1721122998 | sarahAl099 | Build lab2 and verification
-
-Sana Eid | 1721122862 |Sana Eid | Build lab1
+Sarah Al-Garmani | 1721122998 | sarahAl099 
+ lab 2 and verification 
+ 
+Sana Eid | 1721122862 |Sana Eid | lab1
 
 Karam Al-Hadi | 1721144892 |Karam Al-Hadi| README
 
@@ -57,6 +57,7 @@ se3-lab01-invoice-team1721122998/
 ﺪ
 docs/uml-before.png :ﻗﺒﻞ UML ﻣﺨﻄﻂ 
 docs/uml-after.png :ﺑﻌﺪ UML ﻣﺨﻄﻂ 
+
 The Eclipse project metadata files (such as .project and .classpath) should also be kept at the project root if the project was created as a plain Eclipse Java project.
 5. Original Design
 The original s1.lab1.Invoice class combines several responsibilities:
@@ -117,6 +118,8 @@ s1.lab2.Main
 In VS Code, open the relevant Main.java file and select Run Java above the main method, or use the Java Projects view to run the corresponding class.
 
 Compare both outputs to verify that the refactored implementation preserves the original behavior. The output comparison should include both invoices, storage records, printed invoice text, sending messages, and calculated totals.
+
+______________
 9. LCOM1 Analysis
 LCOM1 measures the lack of cohesion between methods based on shared instance fields.
 
