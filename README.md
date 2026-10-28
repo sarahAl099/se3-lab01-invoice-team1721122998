@@ -17,7 +17,7 @@ Sana Eid | 1721122862 |Sana Eid | Build lab1
 
 Karam Al-Hadi | 1721144892 |Karam Al-Hadi| README
 
-Murshed Mansour | 1721123250 |Murshed Mansour| UML
+Murshed Mansour | 1721123250 |mershed12 | UML
 
 Rami Tanta | 1714039813| Moh Rami Tanta| LCOM1 
 
