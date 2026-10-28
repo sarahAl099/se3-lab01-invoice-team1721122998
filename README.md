@@ -19,7 +19,7 @@ Karam Al-Hadi | 1721144892 |Karam Al-Hadi| README
 
 Murshed Mansour | 1721123250 |Murshed Mansou| UML
 
-Ramy Tanta | 1714039813| @Ramy Tanta| LCOM1 
+Rami Tanta | 1714039813| Moh Rami Tanta| LCOM1 
 
 ---------------------------------------------------
 3. Project Structure
