@@ -50,8 +50,15 @@ se3-lab01-invoice-team1721122998/
 │   └── verification.pdf
 ├── README.md
 └── .gitignore
+## اﻟﺘﺸﻐﯿﻞ
+
+`s1.lab1.Main` ﻋﻠﻰ Java Application ﺛﻢ Run As :اﻟﻨﺴﺨﺔ اﻟﻘﺪﯾﻤﺔ 
+`s1.lab2.Main` ﻋﻠﻰ Java Application ﺛﻢ Run As :اﻟﻨﺴﺨﺔ اﻟﺠﺪﯾﺪة ## اﻟﺘﺼﻤﯿﻢ اﻟﺠﺪﯾ
+ﺪ
+docs/uml-before.png :ﻗﺒﻞ UML ﻣﺨﻄﻂ 
+docs/uml-after.png :ﺑﻌﺪ UML ﻣﺨﻄﻂ 
 The Eclipse project metadata files (such as .project and .classpath) should also be kept at the project root if the project was created as a plain Eclipse Java project.
-4. Original Design
+5. Original Design
 The original s1.lab1.Invoice class combines several responsibilities:
 - Storing invoice information.
 - Managing invoice items.
