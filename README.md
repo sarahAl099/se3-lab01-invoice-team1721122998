@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 SE3 Lab 01 — Invoice Refactoring
 1. Project Overview
 This project refactors an invoice application for Software Engineering 3.
@@ -388,3 +389,6 @@ Final submission checks:
 - Confirm `HaldunMatar` has access to the private repository and verify the submitted branch and tag on GitHub.
 
 The project now includes a `.gitignore` with a `bin/` entry. Eclipse `.project`/`.classpath` metadata is not present; add it if this project is submitted as a plain Eclipse Java project.
+=======
+# se3-lab01-invoice-team1721122998
+>>>>>>> 0ddff818d0ab1957f7fa3b75b26acf81c452238b
