@@ -1,0 +1,42 @@
+digraph UML {
+ graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.65, bgcolor="white", pad=0.25, fontname="Arial", labelloc=t, label="E-Commerce Order Management — UML Class Diagram", fontsize=20];
+ node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#334155", fontname="Arial", fontsize=9, margin="0.10,0.07"];
+ edge [color="#475569", fontname="Arial", fontsize=8, arrowsize=0.8];
+ subgraph cluster_state { label="STATE PATTERN"; color="#0F766E"; style="rounded";
+ Order [label="{Order| - state: OrderState|+ Order()\l+ setState(state)\l+ pay()\l+ ship()\l+ deliver()\l+ cancel()\l+ getStatus(): String\l}"];
+ OrderState [label="{«interface» OrderState|+ pay(order: Order)\l+ ship(order: Order)\l+ deliver(order: Order)\l+ cancel(order: Order)\l}"];
+ Pending [label="{PendingState|+ pay(order)\l+ ship(order)\l+ deliver(order)\l+ cancel(order)\l}"];
+ Paid [label="{PaidState|+ pay(order)\l+ ship(order)\l+ deliver(order)\l+ cancel(order)\l}"];
+ Shipped [label="{ShippedState|+ pay(order)\l+ ship(order)\l+ deliver(order)\l+ cancel(order)\l}"];
+ Delivered [label="{DeliveredState|+ pay(order)\l+ ship(order)\l+ deliver(order)\l+ cancel(order)\l}"];
+ Cancelled [label="{CancelledState|+ pay(order)\l+ ship(order)\l+ deliver(order)\l+ cancel(order)\l}"];
+ Order -> OrderState [arrowhead=diamond, label="current state"];
+ Pending -> OrderState [arrowhead=empty, style=dashed]; Paid -> OrderState [arrowhead=empty, style=dashed]; Shipped -> OrderState [arrowhead=empty, style=dashed]; Delivered -> OrderState [arrowhead=empty, style=dashed]; Cancelled -> OrderState [arrowhead=empty, style=dashed];
+ }
+ subgraph cluster_strategy { label="STRATEGY PATTERN"; color="#2563EB"; style="rounded";
+ PaymentStrategy [label="{«interface» PaymentStrategy|+ pay(amount: double)\l}"];
+ PaymentContext [label="{PaymentContext| - strategy: PaymentStrategy|+ setPaymentStrategy(strategy)\l+ executePayment(amount): boolean\l}"];
+ Card [label="{CardPayment|+ pay(amount)\l}"]; COD [label="{CashOnDelivery|+ pay(amount)\l}"];
+ Card -> PaymentStrategy [arrowhead=empty, style=dashed]; COD -> PaymentStrategy [arrowhead=empty, style=dashed]; PaymentContext -> PaymentStrategy [arrowhead=odiamond, label="selected strategy"];
+ }
+ subgraph cluster_adapter { label="ADAPTER PATTERN"; color="#7C3AED"; style="rounded";
+ PayPal [label="{PayPalAdapter| - paypal: ExternalPayPalLib|+ pay(amount)\l}"];
+ External [label="{ExternalPayPalLib|+ makeTransaction(value, currency)\l}"];
+ PayPal -> PaymentStrategy [arrowhead=empty, style=dashed]; PayPal -> External [arrowhead=diamond, label="adapts"];
+ }
+ subgraph cluster_facade { label="FACADE PATTERN"; color="#B45309"; style="rounded";
+ Facade [label="{CheckoutFacade| - inventory: InventoryService\l - shipping: ShippingService\l - notification: NotificationService|+ placeOrder(order, payment, amount)\l}"];
+ Inventory [label="{InventoryService|+ checkInventory(): boolean\l}"]; Shipping [label="{ShippingService|+ prepareShipping()\l}"]; Notification [label="{NotificationService|+ sendNotification()\l}"];
+ Facade -> Inventory [arrowhead=diamond]; Facade -> Shipping [arrowhead=diamond]; Facade -> Notification [arrowhead=diamond]; Facade -> Order [style=dashed, label="updates"]; Facade -> PaymentContext [style=dashed, label="executes"];
+ }
+ subgraph cluster_decorator { label="DECORATOR PATTERN"; color="#BE185D"; style="rounded";
+ OrderService [label="{«interface» OrderService|+ getOrderDetails(orderId): String\l}"];
+ Basic [label="{BasicOrderService|+ getOrderDetails(orderId): String\l}"];
+ Decorator [label="{«abstract» OrderServiceDecorator|# wrappedService: OrderService|+ getOrderDetails(orderId): String\l}"];
+ Logging [label="{LoggingDecorator|+ getOrderDetails(orderId): String\l}"];
+ Caching [label="{CachingDecorator| - cache: Map<Integer, String>|+ getOrderDetails(orderId): String\l}"];
+ Basic -> OrderService [arrowhead=empty, style=dashed]; Decorator -> OrderService [arrowhead=empty, style=dashed]; Logging -> Decorator [arrowhead=empty]; Caching -> Decorator [arrowhead=empty]; Decorator -> OrderService [arrowhead=odiamond, label="wraps"];
+ }
+ Main [label="{Main|+ main(args: String[])\l}", fillcolor="#E2E8F0"];
+ Main -> Order [style=dashed]; Main -> PaymentContext [style=dashed]; Main -> Card [style=dashed]; Main -> COD [style=dashed]; Main -> PayPal [style=dashed]; Main -> Facade [style=dashed]; Main -> OrderService [style=dashed];
+}

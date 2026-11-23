@@ -1,0 +1,152 @@
+classDiagram
+direction TB
+
+class Order {
+    -OrderState state
+    +Order()
+    +setState(state: OrderState) void
+    +pay() void
+    +ship() void
+    +deliver() void
+    +cancel() void
+    +getStatus() String
+}
+class OrderState {
+    <<interface>>
+    +pay(order: Order) void
+    +ship(order: Order) void
+    +deliver(order: Order) void
+    +cancel(order: Order) void
+}
+class PendingState {
+    +pay(order: Order) void
+    +ship(order: Order) void
+    +deliver(order: Order) void
+    +cancel(order: Order) void
+}
+class PaidState {
+    +pay(order: Order) void
+    +ship(order: Order) void
+    +deliver(order: Order) void
+    +cancel(order: Order) void
+}
+class ShippedState {
+    +pay(order: Order) void
+    +ship(order: Order) void
+    +deliver(order: Order) void
+    +cancel(order: Order) void
+}
+class DeliveredState {
+    +pay(order: Order) void
+    +ship(order: Order) void
+    +deliver(order: Order) void
+    +cancel(order: Order) void
+}
+class CancelledState {
+    +pay(order: Order) void
+    +ship(order: Order) void
+    +deliver(order: Order) void
+    +cancel(order: Order) void
+}
+Order *-- OrderState : current state
+PendingState ..|> OrderState
+PaidState ..|> OrderState
+ShippedState ..|> OrderState
+DeliveredState ..|> OrderState
+CancelledState ..|> OrderState
+note for Order "STATE PATTERN"
+
+class PaymentStrategy {
+    <<interface>>
+    +pay(amount: double) void
+}
+class CardPayment {
+    +pay(amount: double) void
+}
+class CashOnDelivery {
+    +pay(amount: double) void
+}
+class PaymentContext {
+    -PaymentStrategy strategy
+    +setPaymentStrategy(strategy: PaymentStrategy) void
+    +executePayment(amount: double) boolean
+}
+CardPayment ..|> PaymentStrategy
+CashOnDelivery ..|> PaymentStrategy
+PaymentContext o-- PaymentStrategy : selected strategy
+note for PaymentContext "STRATEGY PATTERN"
+
+class ExternalPayPalLib {
+    +makeTransaction(value: double, currency: String) void
+}
+class PayPalAdapter {
+    -ExternalPayPalLib paypal
+    +PayPalAdapter()
+    +pay(amount: double) void
+}
+PayPalAdapter ..|> PaymentStrategy
+PayPalAdapter *-- ExternalPayPalLib : adapts
+note for PayPalAdapter "ADAPTER PATTERN"
+
+class CheckoutFacade {
+    -InventoryService inventory
+    -ShippingService shipping
+    -NotificationService notification
+    +CheckoutFacade()
+    +placeOrder(order: Order, payment: PaymentContext, amount: double) void
+}
+class InventoryService {
+    +checkInventory() boolean
+}
+class ShippingService {
+    +prepareShipping() void
+}
+class NotificationService {
+    +sendNotification() void
+}
+CheckoutFacade *-- InventoryService
+CheckoutFacade *-- ShippingService
+CheckoutFacade *-- NotificationService
+CheckoutFacade ..> Order : updates order
+CheckoutFacade ..> PaymentContext : executes payment
+note for CheckoutFacade "FACADE PATTERN"
+
+class OrderService {
+    <<interface>>
+    +getOrderDetails(orderId: int) String
+}
+class BasicOrderService {
+    +getOrderDetails(orderId: int) String
+}
+class OrderServiceDecorator {
+    <<abstract>>
+    #OrderService wrappedService
+    +OrderServiceDecorator(wrappedService: OrderService)
+    +getOrderDetails(orderId: int) String
+}
+class LoggingDecorator {
+    +LoggingDecorator(wrappedService: OrderService)
+    +getOrderDetails(orderId: int) String
+}
+class CachingDecorator {
+    -Map~Integer, String~ cache
+    +CachingDecorator(wrappedService: OrderService)
+    +getOrderDetails(orderId: int) String
+}
+BasicOrderService ..|> OrderService
+OrderServiceDecorator ..|> OrderService
+LoggingDecorator --|> OrderServiceDecorator
+CachingDecorator --|> OrderServiceDecorator
+OrderServiceDecorator o-- OrderService : wraps service
+note for OrderServiceDecorator "DECORATOR PATTERN"
+
+class Main {
+    +main(args: String[]) void
+}
+Main ..> Order
+Main ..> PaymentContext
+Main ..> CardPayment
+Main ..> CashOnDelivery
+Main ..> PayPalAdapter
+Main ..> CheckoutFacade
+Main ..> OrderService
