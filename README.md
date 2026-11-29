@@ -1,25 +1,15 @@
-<<<<<<< HEAD
-SE3 Lab 01 — Invoice Refactoring
-1. Project Overview
-This project refactors an invoice application for Software Engineering 3.
+-----------------------------------------------   
+                                 معلومات المجموعة
+                                        رقم الجروب: 74 **
 
-The original implementation is located in package s1.lab1, while the refactored implementation is located in package s1.lab2.
 
-The main goal is to separate responsibilities, improve class cohesion, reduce unnecessary coupling, and preserve the original program's behavior and output.
-
------------------------------------------------
-| Full name | University ID | GitHub username | Role |
-
-Sarah Al-Garmani | 1721122998 | sarahAl099 
- lab 2 and verification 
- 
-Sana Eid | 1721122862 |Sana Eid | lab1
-
-Karam Al-Hadi | 1721144892 |Karam Al-Hadi| README
-
-mershed mansour | 1721123250 |mershed12 | UML
-
-Rami Tanta | 1714039813| Moh Rami Tanta| LCOM1 
+                                اسم الطالب	                  الرقم الامتحاني
+                                   سارة أنور الجرماني	            1721122998
+                                   سنا نزيه عيد	                 1721122862
+                                   كرم غسان الهادي              	1721144892
+                                   مرشد خليل منصور	             1721123250
+                                   محمد رامي طنطا	              1714039813
+                                                       
 
 ---------------------------------------------------
 3. Project Structure
