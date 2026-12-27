@@ -42,7 +42,15 @@ curl -i -X POST http://localhost:8080/api/books \
   -d '{"title":"Clean Code","author":"Robert C. Martin","isbn":"9780132350884","publishedYear":2008}'
 ```
 
-A successful create responds with `201 Created` and the saved book, including its generated `id`. Missing or blank `title` or `author` responds with `400 Bad Request` and a JSON explanation.
+A successful create responds with `201 Created` and the saved book, including its generated `id`. Missing or blank `title` or `author` responds with HTTP `400 Bad Request`. The JSON body also contains `"status": 400` and a `detail` message explaining the problem, for example:
+
+```json
+{
+  "title": "Invalid book",
+  "status": 400,
+  "detail": "Book title must not be empty."
+}
+```
 
 Delete a book by its generated ID:
 
@@ -50,7 +58,15 @@ Delete a book by its generated ID:
 curl -i -X DELETE http://localhost:8080/api/books/1
 ```
 
-Successful deletion responds with `204 No Content`; an unknown ID responds with `404 Not Found` and a JSON explanation.
+Successful deletion responds with `204 No Content`; an unknown ID responds with HTTP `404 Not Found`. Its JSON body includes `"status": 404` and a message, for example:
+
+```json
+{
+  "title": "Book not found",
+  "status": 404,
+  "detail": "Book with id 999 was not found."
+}
+```
 
 ## Layers
 
@@ -62,7 +78,7 @@ Successful deletion responds with `204 No Content`; an unknown ID responds with 
 
 ## CI
 
-The workflow at `.github/workflows/ci.yml` runs on pushes and pull requests. It sets up Java 17 and executes `mvn -B package`.
+The repository-root workflow at `.github/workflows/homework3-ci.yml` runs for changes to `Homework3` on pushes and pull requests. It sets up Java 17 and executes `mvn -B package` from this directory, including the tests.
 
 ## Evidence screenshots
 
